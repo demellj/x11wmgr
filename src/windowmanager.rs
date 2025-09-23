@@ -320,8 +320,7 @@ impl WindowManager {
             .hidden_wins
             .values()
             .filter(|winfo| winfo.discovery_time >= self.last_discovery_time)
-            .map(|winfo| {
-                let id = winfo.id;
+            .map(|&WinInfo { id, .. }| {
                 let (x, y) = self.windows_loc.get(&id).cloned().unwrap_or((0, 0));
                 let (width, height) = self.windows_size.get(&id).cloned().unwrap_or((0, 0));
                 WindowInfo {
@@ -350,8 +349,7 @@ impl WindowManager {
     pub fn get_visible_wins(&self) -> Vec<WindowInfo> {
         self.visible_wins
             .values()
-            .map(|winfo| {
-                let id = winfo.id;
+            .map(|&WinInfo { id, .. }| {
                 let (x, y) = self.windows_loc.get(&id).cloned().unwrap_or((0, 0));
                 let (width, height) = self.windows_size.get(&id).cloned().unwrap_or((0, 0));
                 WindowInfo {
@@ -369,8 +367,7 @@ impl WindowManager {
     pub fn get_hidden_wins(&self) -> Vec<WindowInfo> {
         self.hidden_wins
             .values()
-            .map(|winfo| {
-                let id = winfo.id;
+            .map(|&WinInfo { id, .. }| {
                 let (x, y) = self.windows_loc.get(&id).cloned().unwrap_or((0, 0));
                 let (width, height) = self.windows_size.get(&id).cloned().unwrap_or((0, 0));
                 WindowInfo {
